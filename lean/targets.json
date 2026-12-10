@@ -24,6 +24,30 @@
           "value": "前七项和该递推式确定整个数列。多项式系数递推还蕴含其普通生成级数的 D-有限性。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty path is counted once. Both empty and full prefixes are checked. At n=7 the lag-seven term accesses the source initial index zero.",
+        "correspondence": {
+          "conclusion": "The entire signed eight-term polynomial combination of the integer path counts at indices n through n−7 is zero.",
+          "correspondence": "The two translations and the frozen manuscript describe the same count, index range, coefficients and positive asserted equality as the frozen Lean target.",
+          "definitions": "A word on the vertical increments 1, 0 and −3 determines a unit-horizontal-step path from the origin. IsPath requires endpoint height zero and the inclusive prefix floor −2.",
+          "hypotheses": "The recurrence is imposed at each natural n at least seven. This is the full index range where all source terms are defined.",
+          "reviewer": "site-review-Qqu5ZEsog-ePP-frx35z38Tfcfnjl20k99qqU7c0jaw",
+          "scope": "The target covers the exact recurrence. Formal D-finiteness follows for the same ordinary generating series. Minimal order and other step or boundary parameters are separate questions.",
+          "source_statement": "OEIS A379464 revision 20, second FORMULA entry, records Mathar’s eight-term conjecture. NAME gives the path definition and OFFSET starts the sequence at zero."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite words, finite cardinality and integer sums. The prior solution cites the separately pinned Trureturing result.",
+        "domains": "Path lengths and sequence indices are natural numbers. Step heights, coefficient evaluation and the recurrence equality use integers.",
+        "evidence": {
+          "audit_sha256": "f706b9c1c298d4982e0fcfcf4b0c2d5291039565e358b8c8764ca61178c58c0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45b753f6209674b8bab996a0b99ce6be3674e7c24b959c735e7f6c0709a8095b"
+        },
+        "nonvacuity": "For every length the all-horizontal path meets all constraints. The recurrence range begins at seven and contains arbitrarily large indices.",
+        "preparer": "site-publication-ade59824e89df413c576b3057844b7d6e4fc99c6",
+        "reviewer": "site-review-Qqu5ZEsog-ePP-frx35z38Tfcfnjl20k99qqU7c0jaw",
+        "source_sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b",
+        "target_digest": "13593334e9cb87434b877c0745e1985c5372f2c4f166a416be32bcfdffa644c3"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "ade59824e89df413c576b3057844b7d6e4fc99c6",
         "sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13593334e9cb87434b877c0745e1985c5372f2c4f166a416be32bcfdffa644c3"
     }
   }
