@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a_n$ be the number of lattice paths from $(0,0)$ to $(n,0)$ with steps $(1,1)$, $(1,0)$, and $(1,-3)$",
+      "id": "steps-and-endpoints",
+      "lean_fragment": "abbrev MatharA379464Target.Step := {s : ℤ // s ∈ ({1, 0, -3} : Finset ℤ)}\n\n/-- From (0,0) to (n,0), with every prefix on or above y = -2. -/\ndef MatharA379464Target.IsPath {n : ℕ} (w : Fin n → MatharA379464Target.Step) : Prop :=\n  (∑ i : Fin n, (w i).val) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $(1,-3)$ that stay on or above $y=-2$.",
+      "id": "inclusive-prefix-floor",
+      "lean_fragment": "    ∀ r : ℕ, r ≤ n →\n      (-2 : ℤ) ≤ ∑ i : Fin n, if i.val < r then (w i).val else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count the empty path once, so $a_0=1$.",
+      "id": "literal-count-offset-zero",
+      "lean_fragment": "/-- OEIS A379464, offset 0. -/\nnoncomputable def MatharA379464Target.a (n : ℕ) : ℤ := by\n  classical\n  exact (Fintype.card {w : Fin n → MatharA379464Target.Step // MatharA379464Target.IsPath w} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured that for every integer $n\\ge 7$, the counts satisfy",
+      "id": "recurrence-index-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients and the equality are evaluated over the integers.",
+      "id": "integer-coefficients",
+      "lean_fragment": "    3 * ((n : ℤ) + 4) * (3 * (n : ℤ) + 4) * (3 * (n : ℤ) + 8) * MatharA379464Target.a n +\n    3 * (-63 * (n : ℤ)^3 - 297 * (n : ℤ)^2 - 349 * (n : ℤ) - 60) * MatharA379464Target.a (n - 1) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&3(n+4)(3n+4)(3n+8)a_n\\\\\n&\\quad +3(-63n^3-297n^2-349n-60)a_{n-1}\\\\\n&\\quad +3(189n^3+270n^2-229n-140)a_{n-2}\\\\\n&\\quad +15(-63n^3+117n^2+44n-64)a_{n-3}\\\\\n&\\quad +(689n^3-5372n^2+6946n-1288)a_{n-4}\\\\\n&\\quad +(n-4)(201n^2+2767n-3011)a_{n-5}\\\\\n&\\quad -(n-5)(579n+257)(n-4)a_{n-6}\\\\\n&\\quad +229(n-5)(n-6)(n-4)a_{n-7}=0.\n\\end{aligned}\n$$",
+      "id": "all-eight-signed-terms",
+      "lean_fragment": "    3 * ((n : ℤ) + 4) * (3 * (n : ℤ) + 4) * (3 * (n : ℤ) + 8) * MatharA379464Target.a n +\n    3 * (-63 * (n : ℤ)^3 - 297 * (n : ℤ)^2 - 349 * (n : ℤ) - 60) * MatharA379464Target.a (n - 1) +\n    3 * (189 * (n : ℤ)^3 + 270 * (n : ℤ)^2 - 229 * (n : ℤ) - 140) * MatharA379464Target.a (n - 2) +\n    15 * (-63 * (n : ℤ)^3 + 117 * (n : ℤ)^2 + 44 * (n : ℤ) - 64) * MatharA379464Target.a (n - 3) +\n    (689 * (n : ℤ)^3 - 5372 * (n : ℤ)^2 + 6946 * (n : ℤ) - 1288) * MatharA379464Target.a (n - 4) +\n    ((n : ℤ) - 4) * (201 * (n : ℤ)^2 + 2767 * (n : ℤ) - 3011) * MatharA379464Target.a (n - 5) -\n    ((n : ℤ) - 5) * (579 * (n : ℤ) + 257) * ((n : ℤ) - 4) * MatharA379464Target.a (n - 6) +\n    229 * ((n : ℤ) - 5) * ((n : ℤ) - 6) * ((n : ℤ) - 4) * MatharA379464Target.a (n - 7) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ade59824e89df413c576b3057844b7d6e4fc99c6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the entire eight-term identity for the literal finite path count, at every index where all eight terms are defined.",
+      "credit": "Emely Hanna Li Lobnig entered A379464. R. J. Mathar proposed the recurrence on 29 January 2025. Thomas Scheuerle supplied the separate PARI sum. Trureturing proved the recurrence.",
+      "motivation": "The sequence counts constrained lattice paths. The polynomial recurrence gives an exact way to determine subsequent terms from the first seven counts.",
+      "statement": "For each nonnegative integer $n$, let $a_n$ be the number of lattice paths from $(0,0)$ to $(n,0)$ with steps $(1,1)$, $(1,0)$, and $(1,-3)$ that stay on or above $y=-2$. Mathar conjectured that for every integer $n\\ge 7$, the counts satisfy\n\n$$\n\\begin{aligned}\n&3(n+4)(3n+4)(3n+8)a_n\\\\\n&\\quad +3(-63n^3-297n^2-349n-60)a_{n-1}\\\\\n&\\quad +3(189n^3+270n^2-229n-140)a_{n-2}\\\\\n&\\quad +15(-63n^3+117n^2+44n-64)a_{n-3}\\\\\n&\\quad +(689n^3-5372n^2+6946n-1288)a_{n-4}\\\\\n&\\quad +(n-4)(201n^2+2767n-3011)a_{n-5}\\\\\n&\\quad -(n-5)(579n+257)(n-4)a_{n-6}\\\\\n&\\quad +229(n-5)(n-6)(n-4)a_{n-7}=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s eight-term recurrence conjecture for OEIS A379464"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用有限路径集合的基数定义数列，在八个下标均有定义的全部指标上陈述完整等式。",
+      "credit": "Emely Hanna Li Lobnig 创建 A379464 条目。R. J. Mathar 于 2025 年 1 月 29 日提出递推。Thomas Scheuerle 给出独立的 PARI 求和式，Trureturing 证明了递推。",
+      "motivation": "该数列计数受高度下界约束的格路径。多项式系数递推可以从前七个计数确定后续各项。",
+      "statement": "对每个非负整数 $n$，设 $a_n$ 为从 $(0,0)$ 到 $(n,0)$ 的格路径数。每一步为 $(1,1)$、$(1,0)$ 或 $(1,-3)$，且整条路径保持在 $y=-2$ 或其上方。Mathar 猜想，对每个整数 $n\\ge 7$，这些计数满足\n\n$$\n\\begin{aligned}\n&3(n+4)(3n+4)(3n+8)a_n\\\\\n&\\quad +3(-63n^3-297n^2-349n-60)a_{n-1}\\\\\n&\\quad +3(189n^3+270n^2-229n-140)a_{n-2}\\\\\n&\\quad +15(-63n^3+117n^2+44n-64)a_{n-3}\\\\\n&\\quad +(689n^3-5372n^2+6946n-1288)a_{n-4}\\\\\n&\\quad +(n-4)(201n^2+2767n-3011)a_{n-5}\\\\\n&\\quad -(n-5)(579n+257)(n-4)a_{n-6}\\\\\n&\\quad +229(n-5)(n-6)(n-4)a_{n-7}=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A379464 的八项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151947-8D82-mathar-a379464-eight-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "The empty path is counted once. Both empty and full prefixes are checked. At n=7 the lag-seven term accesses the source initial index zero.",
+    "correspondence": {
+      "conclusion": "The entire signed eight-term polynomial combination of the integer path counts at indices n through n−7 is zero.",
+      "correspondence": "The two translations and the frozen manuscript describe the same count, index range, coefficients and positive asserted equality as the frozen Lean target.",
+      "definitions": "A word on the vertical increments 1, 0 and −3 determines a unit-horizontal-step path from the origin. IsPath requires endpoint height zero and the inclusive prefix floor −2.",
+      "hypotheses": "The recurrence is imposed at each natural n at least seven. This is the full index range where all source terms are defined.",
+      "reviewer": "site-review-Qqu5ZEsog-ePP-frx35z38Tfcfnjl20k99qqU7c0jaw",
+      "scope": "The target covers the exact recurrence. Formal D-finiteness follows for the same ordinary generating series. Minimal order and other step or boundary parameters are separate questions.",
+      "source_statement": "OEIS A379464 revision 20, second FORMULA entry, records Mathar’s eight-term conjecture. NAME gives the path definition and OFFSET starts the sequence at zero."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite words, finite cardinality and integer sums. The prior solution cites the separately pinned Trureturing result.",
+    "domains": "Path lengths and sequence indices are natural numbers. Step heights, coefficient evaluation and the recurrence equality use integers.",
+    "nonvacuity": "For every length the all-horizontal path meets all constraints. The recurrence range begins at seven and contains arbitrarily large indices.",
+    "preparer": "site-publication-ade59824e89df413c576b3057844b7d6e4fc99c6",
+    "reviewer": "site-review-Qqu5ZEsog-ePP-frx35z38Tfcfnjl20k99qqU7c0jaw",
+    "source_sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b",
+    "target_digest": "13593334e9cb87434b877c0745e1985c5372f2c4f166a416be32bcfdffa644c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A379464, revision 20, second FORMULA (%F) entry, “Conjecture D-finite with recurrence”, signed R. J. Mathar on 29 January 2025. See %N for the path count and %O for the offset.",
+    "path": "README.md",
+    "prior_credit": "Emely Hanna Li Lobnig entered the path-count sequence. R. J. Mathar proposed the displayed recurrence. Thomas Scheuerle contributed the binomial-sum formula in the PARI entry. The fixed Trureturing declaration proves Mathar’s recurrence for the literal path count.",
+    "revision": "ade59824e89df413c576b3057844b7d6e4fc99c6",
+    "sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b"
+  },
+  "source_digest": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b",
+  "sources": {
+    "README.md": {
+      "sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev MatharA379464Target.Step := {s : ℤ // s ∈ ({1, 0, -3} : Finset ℤ)}\n\n/-- From (0,0) to (n,0), with every prefix on or above y = -2. -/\ndef MatharA379464Target.IsPath {n : ℕ} (w : Fin n → MatharA379464Target.Step) : Prop :=\n  (∑ i : Fin n, (w i).val) = 0 ∧\n    ∀ r : ℕ, r ≤ n →\n      (-2 : ℤ) ≤ ∑ i : Fin n, if i.val < r then (w i).val else 0\n\n/-- OEIS A379464, offset 0. -/\nnoncomputable def MatharA379464Target.a (n : ℕ) : ℤ := by\n  classical\n  exact (Fintype.card {w : Fin n → MatharA379464Target.Step // MatharA379464Target.IsPath w} : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 ≤ n →\n    3 * ((n : ℤ) + 4) * (3 * (n : ℤ) + 4) * (3 * (n : ℤ) + 8) * MatharA379464Target.a n +\n    3 * (-63 * (n : ℤ)^3 - 297 * (n : ℤ)^2 - 349 * (n : ℤ) - 60) * MatharA379464Target.a (n - 1) +\n    3 * (189 * (n : ℤ)^3 + 270 * (n : ℤ)^2 - 229 * (n : ℤ) - 140) * MatharA379464Target.a (n - 2) +\n    15 * (-63 * (n : ℤ)^3 + 117 * (n : ℤ)^2 + 44 * (n : ℤ) - 64) * MatharA379464Target.a (n - 3) +\n    (689 * (n : ℤ)^3 - 5372 * (n : ℤ)^2 + 6946 * (n : ℤ) - 1288) * MatharA379464Target.a (n - 4) +\n    ((n : ℤ) - 4) * (201 * (n : ℤ)^2 + 2767 * (n : ℤ) - 3011) * MatharA379464Target.a (n - 5) -\n    ((n : ℤ) - 5) * (579 * (n : ℤ) + 257) * ((n : ℤ) - 4) * MatharA379464Target.a (n - 6) +\n    229 * ((n : ℤ) - 5) * ((n : ℤ) - 6) * ((n : ℤ) - 4) * MatharA379464Target.a (n - 7) = 0\n",
+    "state": "preparing",
+    "target_digest": "13593334e9cb87434b877c0745e1985c5372f2c4f166a416be32bcfdffa644c3"
+  },
+  "target_id": "proposition"
+}

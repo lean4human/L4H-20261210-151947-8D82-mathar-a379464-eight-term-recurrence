@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the sum is empty and has value zero, so the endpoint coincides with the start.",
+      "clause": "steps-and-endpoints",
+      "conclusion": "Starting at height zero, the sum of all vertical increments is the terminal height. Its equality to zero gives the endpoint (n,0).",
+      "definitions": "The Step subtype enumerates the three allowed vertical increments. The length of the word supplies the horizontal displacement.",
+      "dependencies": "Fin n orders the step positions. The endpoint uses the integer sum of the values of the Step subtype.",
+      "hypotheses": "Every step advances one horizontally. Its vertical increment is exactly one, zero or minus three.",
+      "nonvacuity": "The all-horizontal word has every increment zero and is an admissible path at each length.",
+      "quantifiers": "For each natural length n, a word has one allowed increment at each of the n indexed positions.",
+      "scope_and_credit": "This clause corresponds to the OEIS NAME field. Emely Hanna Li Lobnig entered the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full prefixes are included. Their heights are zero for every path with the prescribed endpoint.",
+      "clause": "inclusive-prefix-floor",
+      "conclusion": "Every vertex is on or above the source floor. Each straight step segment also lies on or above the floor when both endpoints do.",
+      "definitions": "Summing the increment at position i only when i.val is less than r computes the height of the vertex reached after r steps.",
+      "dependencies": "The height uses the same ordered Step word and integer values as the terminal sum.",
+      "hypotheses": "The prefix inequality is inclusive at height minus two and applies unchanged to all three allowed step types.",
+      "nonvacuity": "The all-horizontal word stays at height zero. Equality with the floor is permitted for a vertex at height minus two.",
+      "quantifiers": "For each path word, every natural prefix length r from zero through n is tested.",
+      "scope_and_credit": "The inclusive floor is part of the source path definition in the OEIS NAME field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For Fin 0 there is a unique function into Step. Its terminal and only prefix sums are both zero.",
+      "clause": "literal-count-offset-zero",
+      "conclusion": "The length-zero count is one because the unique empty word satisfies both conjuncts of IsPath.",
+      "definitions": "The finite subtype consists of exactly the length-n words satisfying IsPath. Its cardinality is coerced to the integers.",
+      "dependencies": "Fintype.card counts the finite subtype defined by Step and IsPath. The integer cast supplies the values used in the recurrence.",
+      "hypotheses": "Words are constrained by the three allowed increments, the terminal height and every prefix bound.",
+      "nonvacuity": "Every length admits the all-horizontal path. The count therefore describes a nonempty finite family at every length.",
+      "quantifiers": "The count is defined for every natural length n, including the source offset of zero.",
+      "scope_and_credit": "The OEIS OFFSET is zero and the first value is one. Thomas Scheuerle’s separate PARI formula supplies an alternative description of the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=7 the last term uses a₀. For each smaller nonnegative index at least the lag-seven source index is negative.",
+      "clause": "recurrence-index-range",
+      "conclusion": "The recurrence is asserted at every index for which all eight source terms are defined.",
+      "definitions": "Indices n through n−7 are natural numbers in the target. On the promised range natural subtraction agrees with ordinary nonnegative differences.",
+      "dependencies": "The onset follows from the source OFFSET and the largest lag in the second FORMULA entry.",
+      "hypotheses": "The only hypothesis in the recurrence binder is 7 ≤ n, the bound needed for the lag-seven term at offset zero.",
+      "nonvacuity": "The binder admits n=7 and all larger natural indices. It imposes no upper bound.",
+      "quantifiers": "Lean universally quantifies over natural n subject to 7 ≤ n. This covers every integer n admitted by the frozen statement.",
+      "scope_and_credit": "The source does not specify an onset explicitly. The chosen onset is its full defined-index range and agrees with the fixed Trureturing claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer subtraction preserves the negative coefficients even at the first admitted index. No coefficient operation uses saturating subtraction.",
+      "clause": "integer-coefficients",
+      "conclusion": "The target equality is an equality of integers, with the signed contributions kept as written in the source.",
+      "definitions": "The coefficient argument casts n to ℤ. The sequence values are integer casts of the cardinalities of the path subtypes.",
+      "dependencies": "The cast in the coefficient argument is separate from the natural-number inputs to a for each lagged term.",
+      "hypotheses": "Integer arithmetic accommodates negative coefficients. The constraint on n is used for the sequence lags.",
+      "nonvacuity": "All coefficients have integer values at every natural n. Their evaluation requires no division or invertibility assumption.",
+      "quantifiers": "At every admitted index the polynomial factors and all count values in the recurrence are evaluated in the integers.",
+      "scope_and_credit": "The arithmetic interpretation implements the signed polynomials in Mathar’s source recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=7 the complete sum remains meaningful, with the final lag at index zero and the first term at index seven.",
+      "clause": "all-eight-signed-terms",
+      "conclusion": "The sum of the eight signed integer terms equals zero. The minus sign on the lag-six factor and the positive lag-seven factor are retained.",
+      "definitions": "The terms use the literal path count in order from aₙ to aₙ₋₇. Their signed factors match the second FORMULA entry.",
+      "dependencies": "All eight coefficients were matched in order against the source, both rendered translations, the frozen target and the fixed upstream claim.",
+      "hypotheses": "The path count incorporates its endpoint and floor conditions. The equality uses the full source range of defined lagged terms.",
+      "nonvacuity": "The first coefficient has three positive linear factors on the admitted range, so the displayed recurrence is nontrivial.",
+      "quantifiers": "All eight terms appear inside the universal statement for each natural n satisfying 7 ≤ n.",
+      "scope_and_credit": "Mathar proposed the recurrence. The later Trureturing theorem proves this direction. Formal D-finiteness of the ordinary generating series follows from polynomial recursiveness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45b753f6209674b8bab996a0b99ce6be3674e7c24b959c735e7f6c0709a8095b",
+  "repository": "lean4human/L4H-20261210-151947-8D82-mathar-a379464-eight-term-recurrence",
+  "reviewer_operation": "site-review-Qqu5ZEsog-ePP-frx35z38Tfcfnjl20k99qqU7c0jaw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OEIS revision 20 conjecture is accounted for by the NAME path definition, the OFFSET zero and the second FORMULA entry. The frozen statement and Lean target implement the endpoint, ordered steps, inclusive prefix floor and exact signed eight-term equality over the integers. The range begins at seven because the last term has lag seven. Formal D-finiteness follows from the displayed polynomial recurrence. The first FORMULA entry and the PARI sum are separate assertions, and archive-only minimality and generalizations have separate coordinates.",
+  "source_digest": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b",
+  "target_id": "proposition"
+}
