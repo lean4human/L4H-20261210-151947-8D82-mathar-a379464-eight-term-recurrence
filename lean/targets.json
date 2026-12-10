@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151947-8D82-mathar-a379464-eight-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a_n$ be the number of lattice paths from $(0,0)$ to $(n,0)$ with steps $(1,1)$, $(1,0)$, and $(1,-3)$ that stay on or above $y=-2$. Mathar conjectured that for every integer $n\\ge 7$, the counts satisfy\n\n$$\n\\begin{aligned}\n&3(n+4)(3n+4)(3n+8)a_n\\\\\n&\\quad +3(-63n^3-297n^2-349n-60)a_{n-1}\\\\\n&\\quad +3(189n^3+270n^2-229n-140)a_{n-2}\\\\\n&\\quad +15(-63n^3+117n^2+44n-64)a_{n-3}\\\\\n&\\quad +(689n^3-5372n^2+6946n-1288)a_{n-4}\\\\\n&\\quad +(n-4)(201n^2+2767n-3011)a_{n-5}\\\\\n&\\quad -(n-5)(579n+257)(n-4)a_{n-6}\\\\\n&\\quad +229(n-5)(n-6)(n-4)a_{n-7}=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s eight-term recurrence conjecture for OEIS A379464",
+          "value": "The first seven counts and the recurrence determine the entire sequence. The polynomial coefficients also imply D-finiteness of its ordinary generating series."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，设 $a_n$ 为从 $(0,0)$ 到 $(n,0)$ 的格路径数。每一步为 $(1,1)$、$(1,0)$ 或 $(1,-3)$，且整条路径保持在 $y=-2$ 或其上方。Mathar 猜想，对每个整数 $n\\ge 7$，这些计数满足\n\n$$\n\\begin{aligned}\n&3(n+4)(3n+4)(3n+8)a_n\\\\\n&\\quad +3(-63n^3-297n^2-349n-60)a_{n-1}\\\\\n&\\quad +3(189n^3+270n^2-229n-140)a_{n-2}\\\\\n&\\quad +15(-63n^3+117n^2+44n-64)a_{n-3}\\\\\n&\\quad +(689n^3-5372n^2+6946n-1288)a_{n-4}\\\\\n&\\quad +(n-4)(201n^2+2767n-3011)a_{n-5}\\\\\n&\\quad -(n-5)(579n+257)(n-4)a_{n-6}\\\\\n&\\quad +229(n-5)(n-6)(n-4)a_{n-7}=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A379464 的八项递推猜想",
+          "value": "前七项和该递推式确定整个数列。多项式系数递推还蕴含其普通生成级数的 D-有限性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A379464, revision 20, second FORMULA (%F) entry, “Conjecture D-finite with recurrence”, signed R. J. Mathar on 29 January 2025. See %N for the path count and %O for the offset.",
+        "path": "README.md",
+        "prior_credit": "Emely Hanna Li Lobnig entered the path-count sequence. R. J. Mathar proposed the displayed recurrence. Thomas Scheuerle contributed the binomial-sum formula in the PARI entry. The fixed Trureturing declaration proves Mathar’s recurrence for the literal path count.",
+        "revision": "ade59824e89df413c576b3057844b7d6e4fc99c6",
+        "sha256": "eda98542948e004a87abbf97aa476dbe70103d423fcf42e39d2272a9438a554b"
+      },
+      "state": "preparing",
+      "target_digest": "13593334e9cb87434b877c0745e1985c5372f2c4f166a416be32bcfdffa644c3"
+    }
+  }
 }
